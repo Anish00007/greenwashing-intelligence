@@ -1,0 +1,74 @@
+
+services:
+
+  # -----------------------------------------
+  # 1. Python Application
+  # -----------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: greenwashing-intelligence:0.1.0
+    container_name: greenwashing-app
+
+    environment:
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+      DATABASE_NAME: greenwashing
+      DATABASE_USER: greenwashing
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:-greenwashing_dev_password}
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    networks:
+      - greenwashing-network
+
+    restart: "no"
+
+  # -----------------------------------------
+  # 2. PostgreSQL Database
+  # -----------------------------------------
+  db:
+    image: postgres:16
+    container_name: greenwashing-db
+
+    environment:
+      POSTGRES_DB: greenwashing
+      POSTGRES_USER: greenwashing
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-greenwashing_dev_password}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U greenwashing -d greenwashing"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    networks:
+      - greenwashing-network
+
+    restart: unless-stopped
+
+# -----------------------------------------
+# 3. Persistent Storage
+# -----------------------------------------
+volumes:
+  postgres_data:
+    name: greenwashing-postgres-data
+
+# -----------------------------------------
+# 4. Application Network
+# -----------------------------------------
+networks:
+  greenwashing-network:
+    name: greenwashing-network
+    driver: bridge
