@@ -1,0 +1,1086 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenwashing Intelligence Platform | Project Roadmap</title>
+
+<style>
+:root {
+    --primary: #176b52;
+    --secondary: #e7f3ed;
+    --dark: #172b26;
+    --text: #35443e;
+    --muted: #718078;
+    --background: #f5f8f6;
+    --white: #ffffff;
+    --border: #dce7e0;
+    --accent: #c7e5d5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.65;
+}
+
+header {
+    background: linear-gradient(120deg, #123e32, #218263);
+    color: white;
+    padding: 65px 8%;
+}
+
+header .tag {
+    display: inline-block;
+    border: 1px solid #9ccdb6;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    max-width: 850px;
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+header p {
+    max-width: 800px;
+    color: #e0f0e7;
+    font-size: 17px;
+}
+
+.container {
+    width: 88%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+section {
+    margin-bottom: 35px;
+}
+
+.section-title {
+    font-size: 25px;
+    color: var(--dark);
+    margin-bottom: 18px;
+}
+
+.section-intro {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.grid.two {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.card p, .card li {
+    font-size: 14px;
+}
+
+.card ul {
+    padding-left: 20px;
+}
+
+.highlight {
+    background: var(--secondary);
+    border-left: 4px solid var(--primary);
+    padding: 22px;
+    border-radius: 8px;
+}
+
+.highlight strong {
+    color: var(--primary);
+}
+
+.pill {
+    display: inline-block;
+    background: var(--secondary);
+    color: var(--primary);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 3px 3px 3px 0;
+}
+
+.phase {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    margin-bottom: 15px;
+}
+
+.phase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.phase-number {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.phase h3 {
+    color: var(--dark);
+    font-size: 19px;
+}
+
+.phase-time {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--background);
+    padding: 5px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.phase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.phase h4 {
+    color: var(--primary);
+    margin: 10px 0 5px;
+    font-size: 14px;
+}
+
+.phase ul {
+    padding-left: 19px;
+    font-size: 14px;
+}
+
+.phase p {
+    font-size: 14px;
+}
+
+.stack-category {
+    margin-bottom: 17px;
+}
+
+.stack-category h3 {
+    font-size: 15px;
+    color: var(--primary);
+    margin-bottom: 7px;
+}
+
+.stack-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.stack-items span {
+    background: #f0f5f1;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background: white;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: var(--secondary);
+    color: var(--dark);
+}
+
+footer {
+    background: #173d32;
+    color: #d8e9df;
+    text-align: center;
+    padding: 28px;
+    font-size: 13px;
+}
+
+@media(max-width: 800px) {
+    .grid, .grid.two, .phase-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .phase-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    header {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <span class="tag">DATA ENGINEERING · AI · CLOUD · DEVOPS</span>
+    <h1>Greenwashing Intelligence Platform</h1>
+    <p>
+        An evidence-based platform to investigate the gap between
+        financial institutions' public environmental commitments and
+        their fossil fuel financing activities.
+    </p>
+</header>
+
+<main class="container">
+
+<!-- PROJECT PURPOSE -->
+<section>
+    <h2 class="section-title">01. Project Purpose</h2>
+
+    <div class="highlight">
+        <p>
+            Financial institutions frequently publish sustainability
+            commitments, including net-zero targets and responsible
+            investment policies. However, their financing activities
+            may continue to support fossil fuel expansion.
+        </p>
+        <br>
+        <p>
+            This project aims to develop a technology platform that
+            collects public sustainability claims, combines them with
+            fossil fuel financing data, and presents transparent,
+            evidence-supported comparisons.
+        </p>
+        <br>
+        <p><strong>Central question:</strong> How closely do banks'
+        public sustainability commitments align with their reported
+        fossil fuel financing activities?</p>
+    </div>
+</section>
+
+<!-- SCOPE -->
+<section>
+    <h2 class="section-title">02. Project Scope</h2>
+    <p class="section-intro">
+        The project will evolve from a basic data collection application
+        into a modular Data Engineering and AI platform.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Data Collection</h3>
+            <p>
+                Collect fossil fuel financing records, bank sustainability
+                reports, corporate disclosures, and public environmental
+                commitments.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Data Engineering</h3>
+            <p>
+                Build repeatable ingestion, cleaning, standardisation,
+                validation, storage, and transformation pipelines.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Natural Language Processing</h3>
+            <p>
+                Extract environmental claims, identify entities, and
+                classify sustainability commitments from reports.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Financial Analytics</h3>
+            <p>
+                Calculate financing trends, compare banks, and develop
+                a transparent Greenwashing Index methodology.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>RAG and Agentic AI</h3>
+            <p>
+                Retrieve supporting evidence and coordinate multi-step
+                investigations using specialised AI agents.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Production Engineering</h3>
+            <p>
+                Implement APIs, dashboards, automated testing, Docker,
+                CI/CD, cloud deployment, and application monitoring.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section>
+    <h2 class="section-title">03. Objectives and Aims</h2>
+
+    <div class="grid two">
+        <div class="card">
+            <h3>Primary Objectives</h3>
+            <ul>
+                <li>Build an automated pipeline for collecting public data.</li>
+                <li>Standardise financing and sustainability information.</li>
+                <li>Extract and classify environmental commitments.</li>
+                <li>Measure fossil fuel financing trends.</li>
+                <li>Develop a transparent Greenwashing Index.</li>
+                <li>Present evidence and findings through a dashboard.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Technical Learning Aims</h3>
+            <ul>
+                <li>Develop practical Data Engineering skills.</li>
+                <li>Understand production-grade ETL architecture.</li>
+                <li>Implement NLP and document intelligence.</li>
+                <li>Build local-first RAG applications.</li>
+                <li>Develop multi-agent workflows using LangGraph.</li>
+                <li>Understand CI/CD and cloud infrastructure.</li>
+                <li>Apply software engineering and testing practices.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- EXPECTED OUTCOMES -->
+<section>
+    <h2 class="section-title">04. Expected Outcomes</h2>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Area</th>
+                    <th>Expected Deliverable</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Data Collection</td>
+                    <td>Reusable web scraper, API connectors, and PDF extraction tools.</td>
+                </tr>
+                <tr>
+                    <td>Data Engineering</td>
+                    <td>Automated and validated Bronze, Silver, and Gold data pipelines.</td>
+                </tr>
+                <tr>
+                    <td>NLP</td>
+                    <td>Structured sustainability claims with source references.</td>
+                </tr>
+                <tr>
+                    <td>Analytics</td>
+                    <td>Bank financing metrics, comparisons, and documented scoring methodology.</td>
+                </tr>
+                <tr>
+                    <td>RAG</td>
+                    <td>Evidence retrieval and source-grounded question answering.</td>
+                </tr>
+                <tr>
+                    <td>Agentic AI</td>
+                    <td>Multi-step bank investigation and report generation workflow.</td>
+                </tr>
+                <tr>
+                    <td>Application</td>
+                    <td>FastAPI backend and interactive Streamlit dashboard.</td>
+                </tr>
+                <tr>
+                    <td>DevOps</td>
+                    <td>Automated testing, Docker images, GitHub Actions, and deployment pipelines.</td>
+                </tr>
+                <tr>
+                    <td>Cloud</td>
+                    <td>Deployed application and supporting Azure infrastructure.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- DEVELOPMENT PHASES -->
+<section>
+    <h2 class="section-title">05. Development Phases</h2>
+    <p class="section-intro">
+        The roadmap is divided into ten milestones. Each milestone
+        introduces new concepts and builds on the previous stage.
+        Timings are indicative and can be adjusted according to progress.
+    </p>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <span class="phase-number">MILESTONE 00</span>
+                <h3>Repository and Development Environment</h3>
+            </div>
+            <span class="phase-time">Foundation</span>
+        </div>
+        <div class="phase-grid">
+            <div>
+                <h4>Objective</h4>
+                <p>Establish a maintainable software development environment.</p>
+                <h4>Key Activities</h4>
+                <ul>
+                    <li>Create GitHub repository and folder structure.</li>
+                    <li>Configure Python 3.12 and uv.</li>
+                    <li>Set up environment variables and logging.</li>
+                    <li>Introduce Git branching and pull requests.</li>
+                    <li>Create initial GitHub Actions workflow.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Deliverables</h4>
+                <ul>
+                    <li>Initial repository structure.</li>
+                    <li>Dependency and configuration management.</li>
+                    <li>Initial test and CI pipeline.</li>
+                    <li>Developer setup documentation.</li>
+                </ul>
+                <h4>Skills</h4>
+                <span class="pill">Git</span>
+                <span class="pill">GitHub</span>
+                <span class="pill">Python</span>
+                <span class="pill">uv</span>
+                <span class="pill">CI Basics</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <span class="phase-number">MILESTONE 01</span>
+                <h3>Web Scraping and Data Acquisition</h3>
+            </div>
+            <span class="phase-time">Data Collection</span>
+        </div>
+        <div class="phase-grid">
+            <div>
+                <h4>Objective</h4>
+                <p>Collect public sustainability information and financing datasets.</p>
+                <h4>Key Activities</h4>
+                <ul>
+                    <li>Explore BOCC datasets.</li>
+                    <li>Identify bank sustainability report sources.</li>
+                    <li>Develop website scraping functions.</li>
+                    <li>Connect to Companies House API.</li>
+                    <li>Extract PDF text and metadata.</li>
+                    <li>Capture source URLs and publication dates.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Deliverables</h4>
+                <ul>
+                    <li>Reusable scraper.</li>
+                    <li>PDF extraction module.</li>
+                    <li>Raw source data collection.</li>
+                    <li>Source registry.</li>
+                </ul>
+                <h4>Skills</h4>
+                <span class="pill">Python</span>
+                <span class="pill">Requests</span>
+                <span class="pill">BeautifulSoup</span>
+                <span class="pill">REST API</span>
+                <span class="pill">PyMuPDF</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <span class="phase-number">MILESTONE 02</span>
+                <h3>Data Engineering and ETL Pipelines</h3>
+            </div>
+            <span class="phase-time">Data Processing</span>
+        </div>
+        <div class="phase-grid">
+            <div>
+                <h4>Objective</h4>
+                <p>Transform raw source data into reliable and analytical datasets.</p>
+                <h4>Key Activities</h4>
+                <ul>
+                    <li>Build ingestion and transformation pipelines.</li>
+                    <li>Handle duplicates and missing values.</li>
+                    <li>Standardise currencies, dates, and bank names.</li>
+                    <li>Implement schema and data quality checks.</li>
+                    <li>Introduce Bronze, Silver, and Gold layers.</li>
+                    <li>Store structured records in PostgreSQL.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Deliverables</h4>
+                <ul>
+                    <li>Repeatable ETL pipelines.</li>
+                    <li>Standardised financing dataset.</li>
+                    <li>Data validation reports.</li>
+                    <li>Database schema and documentation.</li>
+                </ul>
+                <h4>Skills</h4>
+                <span class="pill">Pandas</span>
+                <span class="pill">SQL</span>
+                <span class="pill">PostgreSQL</span>
+                <span class="pill">ETL</span>
+                <span class="pill">Data Quality</span>
+                <span class="pill">SQLAlchemy</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <span class="phase-number">MILESTONE 03</span>
+                <h3>NLP and Financial Analytics</h3>
+            </div>
+            <span class="phase-time">Intelligence Layer</span>
+        </div>
+        <div class="phase-grid">
+            <div>
+                <h4>Objective</h4>
+                <p>Extract sustainability claims and measure financing activities.</p>
+                <h4>Key Activities</h4>
+                <ul>
+                    <li>Clean and preprocess report text.</li>
+                    <li>Extract net-zero and other environmental claims.</li>
+                    <li>Classify sustainability commitments.</li>
+                    <li>Identify banks, dates, and organisations.</li>
+                    <li>Calculate financing totals and trends.</li>
+                    <li>Design a documented Greenwashing Index.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Deliverables</h4>
+                <ul>
+                    <li>Structured sustainability claims dataset.</li>
+                    <li>Claim classification results.</li>
+                    <li>Financing analysis and bank comparisons.</li>
+                    <li>Transparent scoring methodology.</li>
+                </ul>
+                <h4>Skills</h4>
+                <span class="pill">spaCy</span>
+                <span class="pill">NLP</span>
+                <span class="pill">Regex</span>
+                <span class="pill">Pandas</span>
+                <span class="pill">Statistics</span>
+                <span class="pill">Data Visualisation</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <span class="phase-number">MILESTONE 04</span>
+                <h3>Backend API and Frontend Dashboard</h3>
+            </div>
+            <span class="phase-time">Application Development</span>
+        </div>
+        <div class="phase-grid">
+            <div>
+                <h4>Objective</h4>
+                <p>Make the analytical results accessible through an interactive application.</p>
+                <h4>Key Activities</h4>
+                <ul>
+                    <li>Develop REST API endpoints.</li>
+                    <li>Connect API services to PostgreSQL.</li>
+                    <li>Build bank selection and comparison views.</li>
+                    <li>Display financing trends and sustainability claims.</li>
+                    <li>Implement input validation and error handling.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Deliverables</h4>
+                <ul>
+                    <li>FastAPI backend.</li>
+                    <li>Streamlit dashboard.</li>
+                    <li>Bank analysis interface.</li>
+                    <li>Financing and claims visualisations.</li>
+                </ul>
+                <h4>Skills</h4>
+                <span class="pill">FastAPI</span>
+                <span class="pill">Streamlit</span>
+                <span class="pill">REST APIs</span>
+                <span class="pill">Plotly</span>
+                <span class="pill">SQL</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <span class="phase-number">MILESTONE 05</span>
+                <h3>Retrieval-Augmented Generation (RAG)</h3>
+            </div>
+            <span class="phase-time">Document Intelligence</span>
+        </div>
+        <div class="phase-grid">
+            <div>
+                <h4>Objective</h4>
+                <p>Enable evidence-based question answering over sustainability documents.</p>
+                <h4>Key Activities</h4>
+                <ul>
+                    <li>Load and chunk documents.</li>
+                    <li>Generate text embeddings.</li>
+                    <li>Build a vector database.</li>
+                    <li>Implement semantic retrieval.</li>
+                    <li>Generate answers from retrieved context.</li>
+                    <li>Provide document and passage citations.</li>
+                    <li>Evaluate retrieval quality and answer grounding.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Deliverables</h4>
+                <ul>
+                    <li>Document processing pipeline.</li>
+                    <li>Persistent vector index.</li>
+                    <li>Evidence retrieval system.</li>
+                    <li>Source-grounded question-answering interface.</li>
+                </ul>
+                <h4>Skills</h4>
+                <span class="pill">RAG</span>
+                <span class="pill">LangChain</span>
+                <span class="pill">Embeddings</span>
+                <span class="pill">ChromaDB</span>
+                <span class="pill">Ollama</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <span class="phase-number">MILESTONE 06</span>
+                <h3>Agentic AI and Multi-Agent Workflows</h3>
+            </div>
+            <span class="phase-time">AI Orchestration</span>
+        </div>
+        <div class="phase-grid">
+            <div>
+                <h4>Objective</h4>
+                <p>Coordinate complex investigations using specialised AI agents.</p>
+                <h4>Key Activities</h4>
+                <ul>
+                    <li>Design shared agent state.</li>
+                    <li>Implement supervisor and worker agents.</li>
+                    <li>Integrate research and document tools.</li>
+                    <li>Connect financing queries and analytical functions.</li>
+                    <li>Build investigation and reporting workflows.</li>
+                    <li>Introduce guardrails and audit trails.</li>
+                    <li>Evaluate agent reliability.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Deliverables</h4>
+                <ul>
+                    <li>LangGraph workflow.</li>
+                    <li>Specialised investigation agents.</li>
+                    <li>Controlled tool integrations.</li>
+                    <li>Evidence-supported investigation reports.</li>
+                </ul>
+                <h4>Skills</h4>
+                <span class="pill">LangGraph</span>
+                <span class="pill">Agentic AI</span>
+                <span class="pill">Tool Calling</span>
+                <span class="pill">State Management</span>
+                <span class="pill">LLM Evaluation</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <span class="phase-number">MILESTONE 07</span>
+                <h3>Advanced Testing and CI/CD</h3>
+            </div>
+            <span class="phase-time">Automation</span>
+        </div>
+        <div class="phase-grid">
+            <div>
+                <h4>Objective</h4>
+                <p>Automate software quality checks and release processes.</p>
+                <h4>Key Activities</h4>
+                <ul>
+                    <li>Develop unit and integration tests.</li>
+                    <li>Automate linting and type checks.</li>
+                    <li>Build GitHub Actions workflows.</li>
+                    <li>Build and scan Docker images.</li>
+                    <li>Introduce development and staging environments.</li>
+                    <li>Implement controlled production approvals.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Deliverables</h4>
+                <ul>
+                    <li>Automated CI pipeline.</li>
+                    <li>Docker image build pipeline.</li>
+                    <li>Security and dependency checks.</li>
+                    <li>Automated deployment workflow.</li>
+                </ul>
+                <h4>Skills</h4>
+                <span class="pill">GitHub Actions</span>
+                <span class="pill">Pytest</span>
+                <span class="pill">Ruff</span>
+                <span class="pill">Docker</span>
+                <span class="pill">CI/CD</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <span class="phase-number">MILESTONE 08</span>
+                <h3>Azure Cloud Deployment</h3>
+            </div>
+            <span class="phase-time">Cloud Engineering</span>
+        </div>
+        <div class="phase-grid">
+            <div>
+                <h4>Objective</h4>
+                <p>Deploy the application using scalable and secure cloud infrastructure.</p>
+                <h4>Key Activities</h4>
+                <ul>
+                    <li>Design Azure infrastructure.</li>
+                    <li>Provision services using Terraform.</li>
+                    <li>Publish images to Azure Container Registry.</li>
+                    <li>Deploy services to Azure Container Apps.</li>
+                    <li>Configure storage and PostgreSQL.</li>
+                    <li>Configure Key Vault and application identity.</li>
+                    <li>Connect deployment to CI/CD.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Deliverables</h4>
+                <ul>
+                    <li>Azure infrastructure configuration.</li>
+                    <li>Deployed API and frontend.</li>
+                    <li>Cloud database and storage.</li>
+                    <li>Automated cloud deployment.</li>
+                </ul>
+                <h4>Skills</h4>
+                <span class="pill">Azure</span>
+                <span class="pill">Terraform</span>
+                <span class="pill">ACR</span>
+                <span class="pill">Container Apps</span>
+                <span class="pill">Key Vault</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="phase">
+        <div class="phase-header">
+            <div>
+                <span class="phase-number">MILESTONE 09</span>
+                <h3>Monitoring, Security and Optimisation</h3>
+            </div>
+            <span class="phase-time">Production Readiness</span>
+        </div>
+        <div class="phase-grid">
+            <div>
+                <h4>Objective</h4>
+                <p>Improve application reliability, security, and operational visibility.</p>
+                <h4>Key Activities</h4>
+                <ul>
+                    <li>Implement structured application logging.</li>
+                    <li>Monitor service health and performance.</li>
+                    <li>Track AI usage and evaluation metrics.</li>
+                    <li>Implement access control and audit logging.</li>
+                    <li>Review data quality and pipeline failures.</li>
+                    <li>Test recovery and rollback procedures.</li>
+                </ul>
+            </div>
+            <div>
+                <h4>Deliverables</h4>
+                <ul>
+                    <li>Monitoring dashboards.</li>
+                    <li>Application health checks.</li>
+                    <li>Security and audit controls.</li>
+                    <li>Operational documentation.</li>
+                </ul>
+                <h4>Skills</h4>
+                <span class="pill">Azure Monitor</span>
+                <span class="pill">Application Insights</span>
+                <span class="pill">Logging</span>
+                <span class="pill">Observability</span>
+                <span class="pill">Security</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section>
+    <h2 class="section-title">06. Skills Development Matrix</h2>
+    <p class="section-intro">
+        Skills will be developed through practical implementation,
+        rather than studying each technology in isolation.
+    </p>
+
+    <div class="card">
+        <div class="stack-category">
+            <h3>Programming and Software Engineering</h3>
+            <div class="stack-items">
+                <span>Python</span><span>SQL</span><span>Git</span>
+                <span>GitHub</span><span>OOP</span><span>REST APIs</span>
+                <span>Logging</span><span>Testing</span>
+            </div>
+        </div>
+
+        <div class="stack-category">
+            <h3>Data Engineering</h3>
+            <div class="stack-items">
+                <span>Pandas</span><span>NumPy</span>
+                <span>ETL / ELT</span><span>PostgreSQL</span>
+                <span>SQLAlchemy</span><span>Data Modelling</span>
+                <span>Data Quality</span><span>Data Lineage</span>
+            </div>
+        </div>
+
+        <div class="stack-category">
+            <h3>Web Scraping and Document Processing</h3>
+            <div class="stack-items">
+                <span>Requests</span><span>BeautifulSoup</span>
+                <span>REST APIs</span><span>PyMuPDF</span>
+                <span>JSON</span><span>HTML</span>
+            </div>
+        </div>
+
+        <div class="stack-category">
+            <h3>AI, NLP and LLM Engineering</h3>
+            <div class="stack-items">
+                <span>spaCy</span><span>Regex</span>
+                <span>LLMs</span><span>RAG</span>
+                <span>Embeddings</span><span>LangChain</span>
+                <span>LangGraph</span><span>Ollama</span>
+                <span>ChromaDB</span><span>LLM Evaluation</span>
+            </div>
+        </div>
+
+        <div class="stack-category">
+            <h3>Application Development</h3>
+            <div class="stack-items">
+                <span>FastAPI</span><span>Streamlit</span>
+                <span>Plotly</span><span>API Integration</span>
+            </div>
+        </div>
+
+        <div class="stack-category">
+            <h3>DevOps and Cloud</h3>
+            <div class="stack-items">
+                <span>Docker</span><span>Docker Compose</span>
+                <span>GitHub Actions</span><span>CI/CD</span>
+                <span>Terraform</span><span>Microsoft Azure</span>
+                <span>Azure Container Apps</span>
+                <span>Azure Container Registry</span>
+                <span>Azure Key Vault</span>
+            </div>
+        </div>
+
+        <div class="stack-category">
+            <h3>Production Engineering</h3>
+            <div class="stack-items">
+                <span>Pytest</span><span>Ruff</span>
+                <span>Mypy</span><span>Monitoring</span>
+                <span>Observability</span><span>Security</span>
+                <span>Audit Logging</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECHNOLOGY STACK -->
+<section>
+    <h2 class="section-title">07. Technology Stack</h2>
+
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Layer</th>
+                    <th>Technology</th>
+                    <th>Usage</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Programming</td><td>Python 3.12</td><td>Core development language.</td></tr>
+                <tr><td>Package Management</td><td>uv</td><td>Dependency and environment management.</td></tr>
+                <tr><td>Version Control</td><td>Git and GitHub</td><td>Source control and collaboration.</td></tr>
+                <tr><td>Scraping</td><td>Requests, BeautifulSoup</td><td>Public web data collection.</td></tr>
+                <tr><td>Document Extraction</td><td>PyMuPDF</td><td>PDF text and metadata extraction.</td></tr>
+                <tr><td>Data Processing</td><td>Pandas, NumPy</td><td>Cleaning and transformation.</td></tr>
+                <tr><td>Database</td><td>PostgreSQL, SQLAlchemy</td><td>Structured data storage.</td></tr>
+                <tr><td>NLP</td><td>spaCy</td><td>Text processing and claim extraction.</td></tr>
+                <tr><td>RAG</td><td>LangChain, ChromaDB</td><td>Retrieval and vector search.</td></tr>
+                <tr><td>Local LLM</td><td>Ollama</td><td>Local model execution.</td></tr>
+                <tr><td>Agentic AI</td><td>LangGraph</td><td>Multi-agent orchestration.</td></tr>
+                <tr><td>Backend</td><td>FastAPI</td><td>REST API development.</td></tr>
+                <tr><td>Frontend</td><td>Streamlit, Plotly</td><td>Interactive application and charts.</td></tr>
+                <tr><td>Testing</td><td>Pytest</td><td>Automated application tests.</td></tr>
+                <tr><td>Code Quality</td><td>Ruff, Mypy</td><td>Linting and static type checking.</td></tr>
+                <tr><td>Containers</td><td>Docker, Docker Compose</td><td>Application packaging and local services.</td></tr>
+                <tr><td>CI/CD</td><td>GitHub Actions</td><td>Automated build, test, and deployment.</td></tr>
+                <tr><td>IaC</td><td>Terraform</td><td>Cloud infrastructure provisioning.</td></tr>
+                <tr><td>Cloud</td><td>Microsoft Azure</td><td>Application hosting and managed services.</td></tr>
+                <tr><td>Monitoring</td><td>Azure Monitor, Application Insights</td><td>Operational monitoring and diagnostics.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section>
+    <h2 class="section-title">08. Target Production Architecture</h2>
+
+    <div class="highlight">
+        <p><strong>Data sources:</strong> BOCC datasets, bank sustainability
+        reports, Companies House and other approved public sources.</p>
+        <p><strong>Processing:</strong> Python ingestion services,
+        ETL pipelines, PostgreSQL and document processing.</p>
+        <p><strong>Intelligence:</strong> NLP, financing analytics,
+        RAG, and LangGraph agent workflows.</p>
+        <p><strong>Application:</strong> FastAPI, Streamlit and
+        background workers.</p>
+        <p><strong>Deployment:</strong> Docker, GitHub Actions,
+        Terraform and Azure Container Apps.</p>
+        <p><strong>Operations:</strong> Key Vault, monitoring,
+        logging, audit and security controls.</p>
+    </div>
+</section>
+
+<!-- GUIDING PRINCIPLES -->
+<section>
+    <h2 class="section-title">09. Project Design Principles</h2>
+
+    <div class="grid two">
+        <div class="card">
+            <h3>Evidence First</h3>
+            <p>
+                Every important sustainability claim and financing
+                figure should be traceable to a source and reporting period.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Transparent Analytics</h3>
+            <p>
+                The Greenwashing Index must use documented, reproducible
+                calculations rather than an unsupported AI judgement.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Modular Development</h3>
+            <p>
+                Each component should have a clear responsibility and
+                be independently testable.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Local First, Cloud Ready</h3>
+            <p>
+                Develop locally with Docker and Ollama where practical,
+                then deploy to Azure when the application is ready.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Security by Design</h3>
+            <p>
+                Protect credentials, validate external data, restrict
+                agent tools, and maintain audit trails.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Continuous Improvement</h3>
+            <p>
+                Introduce automated testing, CI/CD, monitoring, and
+                evaluation throughout development.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SUCCESS -->
+<section>
+    <h2 class="section-title">10. Definition of Project Success</h2>
+
+    <div class="card">
+        <ul>
+            <li>Successfully collect and preserve public sustainability and financing data.</li>
+            <li>Build reproducible and validated data pipelines.</li>
+            <li>Extract sustainability claims with traceable references.</li>
+            <li>Calculate financing metrics using consistent reporting rules.</li>
+            <li>Present an explainable Greenwashing Index.</li>
+            <li>Retrieve supporting evidence through RAG.</li>
+            <li>Complete an AI-assisted investigation with controlled tools.</li>
+            <li>Run automated tests and CI/CD workflows.</li>
+            <li>Deploy the application to Azure.</li>
+            <li>Monitor and maintain the deployed application.</li>
+        </ul>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>Greenwashing Intelligence Platform</p>
+    <p>Data Engineering · NLP · RAG · Agentic AI · DevOps · Cloud</p>
+    <p>Project Scope and Development Roadmap | Version 1.0</p>
+</footer>
+
+</body>
+</html>

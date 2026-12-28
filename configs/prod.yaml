@@ -1,0 +1,16 @@
+application:
+  name: greenwashing-intelligence
+  environment: production
+  debug: false
+
+database:
+  host: ${DATABASE_HOST}
+  port: 5432
+  name: greenwashing_prod
+
+rag:
+  vector_store: azure_ai_search
+  collection: bank_documents_prod
+
+ai:
+  provider: azure_openai

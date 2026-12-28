@@ -1,0 +1,17 @@
+application:
+  name: greenwashing-intelligence
+  environment: development
+  debug: true
+
+database:
+  host: localhost
+  port: 5432
+  name: greenwashing_dev
+
+rag:
+  vector_store: chroma
+  collection: bank_documents_dev
+
+ai:
+  provider: local
+  model: qwen2.5:7b
