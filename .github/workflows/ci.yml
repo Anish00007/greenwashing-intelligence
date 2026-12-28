@@ -1,22 +1,38 @@
-name: Repository CI
+
+name: Python CI
 
 on:
   push:
-    branches: [main, "feature/**"]
+    branches:
+      - main
+      - "feature/**"
+
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
-  repository-check:
-    name: Validate Repository
+  test:
+    name: Code Quality and Tests
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check project configuration
-        run: |
-          test -f README.md
-          test -f pyproject.toml
-          echo "Repository structure validated successfully."
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --locked --all-groups
+
+      - name: Run Ruff checks
+        run: uv run ruff check .
+
+      - name: Run tests
+        run: uv run pytest -v
